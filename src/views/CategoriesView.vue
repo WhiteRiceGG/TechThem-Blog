@@ -72,7 +72,7 @@ const onBeforeLeave = (el) => {
 
 <style scoped>
 .categories-container {
-  max-width: 56rem; 
+  max-width: 64rem; 
   margin: 0 auto;
   padding: 3rem 1.5rem; 
 }
@@ -137,10 +137,6 @@ const onBeforeLeave = (el) => {
   .posts-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-
-.grid-item-wrapper {
-  will-change: transform, opacity;
 }
 
 .no-posts {

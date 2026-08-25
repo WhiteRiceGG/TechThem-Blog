@@ -145,14 +145,14 @@ onUnmounted(() => {
 .app-header.scrolled-header {
   border-bottom: 1px solid var(--border);
   background-color: var(--header-bg);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   padding-top: 0;
   padding-bottom: 0;
 }
 
 .header-container {
-  max-width: 56rem; 
+  max-width: 64rem; 
   margin: 0 auto;
   padding: 0 1.5rem; 
   display: flex;

@@ -3,12 +3,17 @@
     <!-- Mouse Glow Effect -->
     <MouseGlow />
     
-    <!-- Background Grid -->
-    <div class="background-grid tech-grid" />
-    
-    <!-- Gradient Glows -->
+    <!-- Signal Particles Background -->
+    <SignalParticles 
+      :mode="theme"
+      :speed="0.7"
+      :hue="0"
+      :saturation="1.0"
+      :brightness="0.4"
+    />
+
+    <!-- Top-left Green Glow -->
     <div class="glow glow-top" />
-    <div class="glow glow-bottom" />
 
     <Header 
       :theme="theme"
@@ -34,6 +39,7 @@ import { posts } from './data/posts';
 import Header from './components/Header.vue';
 import Footer from './components/Footer.vue';
 import MouseGlow from './components/MouseGlow.vue';
+import SignalParticles from './components/SignalParticles.vue';
 import { triggerTransitionIn } from './utils/transition';
 
 const isMounted = ref(false);
@@ -98,14 +104,6 @@ onMounted(() => {
   position: relative;
 }
 
-.background-grid {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: 1;
-  z-index: 0;
-}
-
 .glow {
   position: fixed;
   width: 40%;
@@ -119,13 +117,6 @@ onMounted(() => {
   top: -10%;
   left: -10%;
   background: radial-gradient(circle, rgba(0, 255, 156, 0.1) 0%, transparent 80%);
-  filter: blur(120px);
-}
-
-.glow-bottom {
-  bottom: -10%;
-  right: -10%;
-  background: radial-gradient(circle, rgba(0, 255, 156, 0.05) 0%, transparent 80%);
   filter: blur(120px);
 }
 

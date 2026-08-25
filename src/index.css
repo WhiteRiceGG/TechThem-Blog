@@ -10,12 +10,13 @@
   --accent: #00FF9C;
   --muted: #52525B;
   --border: #E4E4E7;
-  --card-bg: rgba(244, 244, 245, 0.5);
+  --card-bg: rgba(244, 244, 245, 0.3);
   --card-border: #E4E4E7;
   --glow: rgba(0, 255, 156, 0.05);
   --grid-dots: rgba(24, 24, 27, 0.12);
   --header-bg: rgba(255, 255, 255, 0.8);
   --mobile-menu-bg: rgba(255, 255, 255, 0.95);
+  --footer-bg: rgba(255, 255, 255, 0.05);
 }
 
 .dark {
@@ -25,12 +26,13 @@
   --accent: #00FF9C;
   --muted: #A1A1AA;
   --border: #27272A;
-  --card-bg: rgba(24, 24, 27, 0.5);
+  --card-bg: rgba(24, 24, 27, 0.3);
   --card-border: #27272A;
   --glow: rgba(0, 255, 156, 0.05);
   --grid-dots: rgba(0, 255, 156, 0.10);
   --header-bg: rgba(10, 10, 11, 0.8);
   --mobile-menu-bg: rgba(10, 10, 11, 0.95);
+  --footer-bg: rgba(10, 10, 11, 0.05);
 }
 
 

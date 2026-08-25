@@ -42,14 +42,19 @@ const navLinks = pageRoutes
 
 <style scoped>
 .footer {
+  position: relative;
+  z-index: 10;
   border-top: 1px solid var(--border);
+  background-color: var(--footer-bg);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
   padding: 3rem 0; 
   margin-top: 5rem; 
   transition: border-color 0.3s ease, background-color 0.3s ease;
 }
 
 .footer-container {
-  max-width: 56rem; 
+  max-width: 64rem; 
   margin: 0 auto;
   padding: 0 1.5rem; 
   display: flex;

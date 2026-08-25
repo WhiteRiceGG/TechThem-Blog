@@ -8,40 +8,42 @@
         <ArrowLeft :size="16" /> 返回列表
       </button>
       
-      <header class="post-header">
-        <div class="post-meta">
-          <span class="meta-item">
-            <Calendar :size="16" /> {{ post.date }}
-          </span>
-          <span class="meta-item">
-            <Clock :size="16" /> {{ post.readingTime }}
-          </span>
-        </div>
-        <h1 class="post-title">
-          {{ post.title }}
-        </h1>
-        <div class="post-subheader">
-          <div class="post-tags">
-            <span 
-              v-for="tag in post.tags" 
-              :key="tag" 
-              class="post-tag"
-            >
-              {{ tag }}
+      <article class="article-card glass-card">
+        <header class="post-header">
+          <div class="post-meta">
+            <span class="meta-item">
+              <Calendar :size="16" /> {{ post.date }}
+            </span>
+            <span class="meta-item">
+              <Clock :size="16" /> {{ post.readingTime }}
             </span>
           </div>
-          <button class="share-btn" @click="sharePost">
-            <Share2 :size="20" />
-          </button>
-        </div>
-      </header>
-      
-      <!-- Markdown Content -->
-      <div 
-        class="markdown-body" 
-        v-html="renderedMarkdown"
-        @click="handleMarkdownClick"
-      />
+          <h1 class="post-title">
+            {{ post.title }}
+          </h1>
+          <div class="post-subheader">
+            <div class="post-tags">
+              <span 
+                v-for="tag in post.tags" 
+                :key="tag" 
+                class="post-tag"
+              >
+                {{ tag }}
+              </span>
+            </div>
+            <button class="share-btn" @click="sharePost">
+              <Share2 :size="20" />
+            </button>
+          </div>
+        </header>
+        
+        <!-- Markdown Content -->
+        <div 
+          class="markdown-body" 
+          v-html="renderedMarkdown"
+          @click="handleMarkdownClick"
+        />
+      </article>
     </div>
 
     <!-- TOC Sidebar -->
@@ -363,7 +365,7 @@ onUnmounted(() => {
 
 <style scoped>
 .detail-container {
-  max-width: 56rem; 
+  max-width: 64rem; 
   margin: 0 auto;
   padding: 3rem 1.5rem; 
   position: relative;
@@ -371,6 +373,19 @@ onUnmounted(() => {
 
 .main-column {
   min-width: 0;
+}
+
+.article-card {
+  padding: 2rem 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.005);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  .article-card {
+    padding: 3rem 2.5rem;
+  }
 }
 
 .back-btn {
@@ -399,8 +414,8 @@ onUnmounted(() => {
 .post-meta {
   display: flex;
   align-items: center;
-  gap: 1rem; 
-  font-size: 1rem; 
+  gap: 1.5rem; 
+  font-size: 0.875rem; 
   font-family: var(--font-mono);
   color: var(--muted);
   margin-bottom: 1rem; 
@@ -409,14 +424,15 @@ onUnmounted(() => {
 .meta-item {
   display: flex;
   align-items: center;
-  gap: 0.25rem; 
+  gap: 0.375rem; 
 }
 
 .post-title {
   font-size: 2.25rem; 
   font-weight: bold;
-  margin-bottom: 1.5rem; 
+  letter-spacing: -0.05em; 
   line-height: 1.25; 
+  margin-bottom: 1.5rem; 
 }
 
 @media (min-width: 768px) {
@@ -429,44 +445,33 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid var(--border);
+  padding-bottom: 2rem; 
   border-bottom: 1px solid var(--border);
-  padding: 1rem 0; 
+  margin-bottom: 2.5rem; 
 }
 
 .post-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.5rem; 
 }
 
 .post-tag {
   font-size: 0.75rem; 
   font-family: var(--font-mono);
-  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.2rem 0.6rem;
-  border-radius: 4px;
-  background-color: rgba(0, 255, 156, 0.04);
-  color: var(--accent);
-  border: 1px solid rgba(0, 255, 156, 0.15);
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  cursor: pointer;
-  user-select: none;
-}
-
-.post-tag:hover {
-  background-color: rgba(0, 255, 156, 0.12);
-  border-color: rgba(0, 255, 156, 0.4);
-  box-shadow: 0 2px 8px rgba(0, 255, 156, 0.15);
-  transform: translateY(-1px);
+  letter-spacing: 0.05em; 
+  padding: 0.25rem 0.625rem; 
+  border-radius: 4px; 
+  background-color: rgba(228, 228, 231, 0.05); 
+  color: var(--muted);
+  border: 1px solid var(--border);
 }
 
 .post-tag::before {
   content: "#";
-  margin-right: 0.2rem;
-  opacity: 0.7;
+  margin-right: 0.15rem;
+  opacity: 0.6;
 }
 
 .share-btn {
@@ -488,7 +493,7 @@ onUnmounted(() => {
   display: none;
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1380px) {
   .toc-sidebar {
     display: block;
   }
@@ -497,7 +502,7 @@ onUnmounted(() => {
 .toc-wrapper {
   position: fixed;
   top: 8rem; 
-  left: calc(50% + 480px);
+  left: calc(50% + 536px);
   width: 220px;
   padding-right: 1rem; 
 }

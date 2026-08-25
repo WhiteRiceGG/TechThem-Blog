@@ -75,7 +75,7 @@ const techItems = [
 
 <style scoped>
 .home-container {
-  max-width: 56rem; 
+  max-width: 64rem; 
   margin: 0 auto;
   padding: 3rem 1.5rem; 
 }

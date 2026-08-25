@@ -84,7 +84,7 @@ const techStack = [
 
 <style scoped>
 .about-container {
-  max-width: 48rem; 
+  max-width: 54rem; 
   margin: 0 auto;
   padding: 3rem 1.5rem; 
 }
